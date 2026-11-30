@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070B12">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="ورود و ساخت حساب کاربری در جامعه رسمی Caspian RolePlay.">
+  <title>ورود و عضویت | Caspian RolePlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/account.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body class="account-page">
+  <a class="skip-link" href="#auth-main">رفتن به فرم ورود</a>
+  <div class="account-noise" aria-hidden="true"></div>
+  <div class="account-grid" aria-hidden="true"></div>
+  <div class="account-orb orb-one" aria-hidden="true"></div>
+  <div class="account-orb orb-two" aria-hidden="true"></div>
+  <header class="account-header">
+    <a class="account-brand" href="index.html" aria-label="بازگشت به سایت کاسپین">
+      <span class="brand-symbol">C</span>
+      <span><b>CASPIAN</b><small>ROLEPLAY / ACCOUNT</small></span>
+    </a>
+    <a class="back-home" href="index.html"><span>←</span> بازگشت به سایت</a>
+  </header>
+
+  <main id="auth-main" class="account-layout">
+    <section class="account-story" aria-label="معرفی جامعه کاسپین">
+      <div class="story-kicker"><i></i> THE CITY IS WAITING</div>
+      <div class="story-mark" aria-hidden="true">C<span>.</span></div>
+      <p class="story-index">CASPIAN ROLEPLAY · 2026</p>
+      <h1>داستانت رو<br><em>از نو بساز.</em></h1>
+      <p class="story-copy">یک حساب، یک هویت، و هزاران امکان برای ساختن مسیر خودت در دنیای کاسپین.</p>
+      <div class="story-rule"><span></span><b>BEYOND THE ORDINARY</b><span></span></div>
+      <div class="story-foot"><span>01 / COMMUNITY ACCESS</span><span>SECURE CONNECTION</span></div>
+    </section>
+
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="card-topline"><span>CASPIAN ID</span><span class="secure-mark"><i></i> SECURE ACCESS</span></div>
+      <div id="auth-form-wrap">
+        <div class="auth-heading">
+          <span class="auth-eyebrow">WELCOME TO CASPIAN</span>
+          <h2 id="auth-title">ورود به حساب</h2>
+          <p id="auth-description">برای ادامه مسیرت، وارد حساب کاربری شو.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="نوع دسترسی">
+          <button type="button" class="auth-tab is-active" id="tab-signin" role="tab" aria-selected="true" aria-controls="auth-form" data-mode="signin">ورود</button>
+          <button type="button" class="auth-tab" id="tab-signup" role="tab" aria-selected="false" aria-controls="auth-form" data-mode="signup">ساخت حساب</button>
+          <span class="tab-glider" aria-hidden="true"></span>
+        </div>
+
+        <form id="auth-form" class="auth-form" novalidate>
+          <div class="auth-field">
+            <label for="auth-email">آدرس ایمیل</label>
+            <div class="input-shell"><span class="input-icon" aria-hidden="true">✉</span><input id="auth-email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="name@example.com" required></div>
+            <small class="field-error" id="auth-email-error"></small>
+          </div>
+          <div class="auth-field">
+            <div class="field-heading"><label for="auth-password">رمز عبور</label><span id="password-hint">حداقل ۸ کاراکتر</span></div>
+            <div class="input-shell"><span class="input-icon" aria-hidden="true">⌑</span><input id="auth-password" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="رمز عبور خود را وارد کن" required data-password-toggle="true"></div>
+            <div class="strength-track" id="strength-track" hidden><span id="strength-fill"></span></div>
+            <small class="strength-label" id="strength-label" aria-live="polite"></small>
+            <small class="field-error" id="auth-password-error"></small>
+          </div>
+          <div class="auth-field" id="confirm-field" hidden>
+            <label for="auth-confirm">تکرار رمز عبور</label>
+            <div class="input-shell"><span class="input-icon" aria-hidden="true">⌑</span><input id="auth-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="رمز عبور را دوباره وارد کن" data-password-toggle="true"></div>
+            <small class="field-error" id="auth-confirm-error"></small>
+          </div>
+          <div class="auth-options" id="signin-options">
+            <button type="button" class="text-action" id="forgot-password">رمز عبور را فراموش کرده‌ام</button>
+            <span>ورود امن با ایمیل</span>
+          </div>
+          <button type="submit" class="auth-submit" id="auth-submit">
+            <span id="submit-label">ورود به کاسپین</span><span class="submit-arrow" aria-hidden="true">←</span>
+          </button>
+          <p id="auth-status" class="auth-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </form>
+        <div class="auth-divider"><span>YOUR JOURNEY STARTS HERE</span></div>
+        <p class="auth-legal">با ساخت حساب، از ایمیل معتبر خود استفاده کن. تأیید ایمیل ممکن است برای فعال‌شدن ورود لازم باشد.</p>
+      </div>
+
+      <div id="auth-existing-session" class="existing-session" hidden>
+        <span class="session-check">✓</span>
+        <span class="auth-eyebrow">SESSION ACTIVE</span>
+        <h2>خوش برگشتی.</h2>
+        <p>در حال حاضر با این حساب وارد شده‌ای:</p>
+        <strong id="session-email" dir="ltr"></strong>
+        <a class="auth-submit session-link" href="tickets.html">رفتن به پنل بازیکن <span>←</span></a>
+        <button type="button" class="text-action session-signout" id="account-signout">خروج از حساب</button>
+      </div>
+      <div class="card-footer"><span>© CASPIAN ROLEPLAY</span><a href="faq.html">نیاز به راهنمایی داری؟</a></div>
+    </section>
+  </main>
+
+  <footer class="account-footer"><span>DESIGNED FOR THE CASPIAN COMMUNITY</span><span>ALL SYSTEMS · ONE IDENTITY</span></footer>
+  <script src="assets/js/config.js"></script>
+  <script type="module" src="assets/js/account.js"></script>
+  <script src="assets/js/site-tools.js" defer></script>
+</body>
+</html>
