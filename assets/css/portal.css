@@ -4,3 +4,26 @@
 @media(max-width:700px){.portal-nav{gap:10px;font-size:9px}.portal-header{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 0}.portal-nav{width:100%;order:2;padding-top:10px;flex-wrap:wrap}.portal-main{padding:45px 0}.panel{padding:20px}.grid,.card-grid{grid-template-columns:1fr}h1{font-size:35px}}
 
 #staff-admin-list button{background:transparent;border:1px solid rgba(226,124,124,.35);color:#f0a4a4;padding:6px 10px;font:inherit;font-size:10px;cursor:pointer}
+
+
+/* CASPIAN PORTAL BRAND SYSTEM — carbon black / metallic gold */
+:root{--bg:#070B12;--panel:#0B1220;--line:rgba(244,201,107,.16);--blue:#F4C96B;--gold:#F4C96B;--text:#F4F2EC;--muted:#9BA7B5}
+body{background:radial-gradient(ellipse at 50% -15%,#172236,var(--bg) 58%)}
+.portal-brand{color:var(--gold)}
+.portal-brand span{color:#A9B6C5}
+.portal-header{border-color:var(--line)}
+.portal-nav a:hover,.portal-nav a:focus-visible{color:var(--gold)}
+h1 em{color:var(--gold)}
+.panel{background:linear-gradient(145deg,rgba(16,27,43,.96),rgba(8,14,24,.96));border-color:var(--line)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(244,201,107,.08)}
+.btn{background:var(--gold);color:#10141B;min-height:44px}
+.btn:hover{filter:brightness(1.08);box-shadow:0 8px 24px rgba(244,201,107,.12)}
+.btn.secondary{background:transparent;border:1px solid rgba(244,201,107,.35);color:var(--text)}
+.btn.secondary:hover{border-color:var(--gold);color:var(--gold)}
+.notice{border-right-color:var(--gold);background:rgba(244,201,107,.055)}
+.role-pill,.info-card .tag{color:var(--gold);border-color:rgba(244,201,107,.28)}
+.info-card{background:linear-gradient(145deg,#101B2B,#0B1220);border-color:var(--line)}
+th{color:var(--gold)}
+.portal-footer{border-color:var(--line)}
+.field input,.field textarea,.field select{background:#070D17;color:var(--text)}
+@media(max-width:700px){.portal-nav{gap:12px}.portal-nav a{min-height:36px;display:inline-flex;align-items:center}}
