@@ -78,8 +78,16 @@
     window.setTimeout(release, 20000);
   }
 
-  function releaseButtons() {
-    actionIds.forEach((id) => {
+  function releaseButtonsForStatus(statusId) {
+    const linked = {
+      'auth-status':['sign-in','sign-up'],
+      'ticket-status':['create-ticket'],
+      'reply-status':['send-ticket-reply'],
+      'admin-status':['admin-sign-in'],
+      'admin-reply-status':['send-admin-reply'],
+      'staff-status':['add-staff']
+    };
+    (linked[statusId] || []).forEach((id) => {
       const button = $(id);
       if (button && button._caspianRelease) button._caspianRelease();
     });
@@ -165,9 +173,14 @@
       }, true);
     });
 
-    const observer = new MutationObserver(() => {
-      const statuses = ['auth-status','ticket-status','reply-status','admin-status','admin-reply-status','staff-status'];
-      if (statuses.some((id) => $(id)?.textContent.trim())) releaseButtons();
+    const observer = new MutationObserver((records) => {
+      const changed = new Set();
+      records.forEach((record) => {
+        const node = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+        const status = node?.closest?.('.status');
+        if (status?.id) changed.add(status.id);
+      });
+      changed.forEach(releaseButtonsForStatus);
     });
     statusesObserver(observer);
   }
