@@ -5,20 +5,34 @@ const supabase = ready ? createClient(cfg.supabaseUrl, cfg.supabasePublishableKe
 let activeTicketId = null;
 let activeStaffMode = false;
 let activeAdminRoles = [];
+let myTicketRecords = [];
+let adminTicketRecords = [];
+let activeAdminTicketFilter = 'all';
+let activeAdminTicketQuery = '';
 const $ = (id) => document.getElementById(id);
 const say = (id, message, kind='') => { const el=$(id); if(el){el.textContent=message;el.className='status '+kind;} };
 const esc = (value='') => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = (value) => value ? new Date(value).toLocaleString('fa-IR') : '—';
 async function currentUser(){ if(!supabase) return null; try { const {data,error}=await supabase.auth.getUser(); if(error) throw error; return data?.user||null; } catch(error) { console.error('Caspian auth session error:',error); return null; } }
+function renderMyTickets(){
+  const root=$('ticket-list');if(!root)return;
+  const query=($('my-ticket-search')?.value||'').trim().toLocaleLowerCase('fa');
+  const status=$('my-ticket-filter')?.value||'all';
+  const filtered=myTicketRecords.filter(t=>(status==='all'||t.status===status)&&[t.subject,t.category,t.id].some(v=>String(v||'').toLocaleLowerCase('fa').includes(query)));
+  root.innerHTML=filtered.length?'<div class="table-wrap"><table><thead><tr><th>شناسه</th><th>موضوع</th><th>دسته</th><th>وضعیت</th><th>تاریخ</th><th></th></tr></thead><tbody>'+filtered.map(t=>'<tr><td dir="ltr">'+esc(t.id.slice(0,8))+'</td><td>'+esc(t.subject)+'</td><td>'+esc(t.category)+'</td><td>'+esc(t.status)+'</td><td>'+fmt(t.created_at)+'</td><td><button class="btn secondary" data-open-ticket="'+esc(t.id)+'">گفت‌وگو</button></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">'+(myTicketRecords.length?'نتیجه‌ای با این فیلتر پیدا نشد.':'هنوز تیکتی ثبت نکرده‌ای.')+'</div>';
+  root.querySelectorAll('[data-open-ticket]').forEach(b=>b.addEventListener('click',()=>openTicketThread(b.dataset.openTicket,false)));
+}
+$('my-ticket-search')?.addEventListener('input',renderMyTickets);
+$('my-ticket-filter')?.addEventListener('change',renderMyTickets);
 async function updateTicketView(){
   const user=await currentUser(); const panel=$('ticket-panel'), mine=$('my-tickets'), out=$('sign-out');
   if(panel) panel.classList.toggle('hidden',!user); if(mine) mine.classList.toggle('hidden',!user); if(out) out.classList.toggle('hidden',!user);
   if($('auth-status')) say('auth-status',user?'وارد شدی: '+user.email:'برای ثبت و مشاهده تیکت ابتدا وارد حساب شو.',user?'success':'');
   if(user && $('ticket-list')){
     const {data,error}=await supabase.from('tickets').select('id,subject,category,status,created_at').order('created_at',{ascending:false});
-    if(error){$('ticket-list').textContent='خطا در دریافت تیکت‌ها: '+error.message;return;}
-    $('ticket-list').innerHTML=data.length?'<div class="table-wrap"><table><thead><tr><th>موضوع</th><th>دسته</th><th>وضعیت</th><th>تاریخ</th><th></th></tr></thead><tbody>'+data.map(t=>'<tr><td>'+esc(t.subject)+'</td><td>'+esc(t.category)+'</td><td>'+esc(t.status)+'</td><td>'+fmt(t.created_at)+'</td><td><button class="btn secondary" data-open-ticket="'+esc(t.id)+'">گفت‌وگو</button></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">هنوز تیکتی ثبت نکرده‌ای.</div>';
-    $('ticket-list').querySelectorAll('[data-open-ticket]').forEach(b=>b.addEventListener('click',()=>openTicketThread(b.dataset.openTicket,false)));
+    if(error){$('ticket-list').textContent='دریافت تیکت‌ها ناموفق بود. دوباره تلاش کن.';return;}
+    myTicketRecords=data||[];
+    renderMyTickets();
   }
 }
 async function openTicketThread(ticketId,staffMode){
@@ -94,13 +108,27 @@ async function initAdmin(){
   });
 }
 $('admin-sign-out')?.addEventListener('click',async()=>{await supabase?.auth.signOut();activeAdminRoles=[];$('admin-dashboard')?.classList.add('hidden');$('admin-login')?.classList.remove('hidden');say('admin-status','از پنل خارج شدی.','');});
+function renderAdminTickets(){
+  const body=$('admin-tickets');if(!body)return;
+  const filtered=adminTicketRecords.filter(t=>(activeAdminTicketFilter==='all'||t.status===activeAdminTicketFilter)&&[t.id,t.subject,t.category].some(v=>String(v||'').toLocaleLowerCase('fa').includes(activeAdminTicketQuery)));
+  body.innerHTML=filtered.length?filtered.map(t=>'<tr><td dir="ltr">'+esc(t.id.slice(0,8))+'</td><td>'+esc(t.subject)+'</td><td>'+esc(t.category)+'</td><td>'+esc(t.status)+'</td><td>'+fmt(t.created_at)+'</td><td><select data-ticket="'+esc(t.id)+'" aria-label="وضعیت تیکت"><option value="open" '+(t.status==='open'?'selected':'')+'>باز</option><option value="in_progress" '+(t.status==='in_progress'?'selected':'')+'>در حال بررسی</option><option value="answered" '+(t.status==='answered'?'selected':'')+'>پاسخ داده شد</option><option value="closed" '+(t.status==='closed'?'selected':'')+'>بسته</option></select> <button class="btn secondary" data-ticket-thread="'+esc(t.id)+'">پاسخ</button></td></tr>').join(''):'<tr><td colspan="6">تیکتی مطابق فیلترها پیدا نشد.</td></tr>';
+  body.querySelectorAll('[data-ticket-thread]').forEach(b=>b.addEventListener('click',()=>openTicketThread(b.dataset.ticketThread,true)));
+  body.querySelectorAll('select[data-ticket]').forEach(s=>s.addEventListener('change',async()=>{
+    const previous=adminTicketRecords.find(t=>t.id===s.dataset.ticket)?.status;
+    if(!confirm('وضعیت این تیکت به‌روزرسانی شود؟')){s.value=previous||'open';return;}
+    s.disabled=true;
+    const {error}=await supabase.from('tickets').update({status:s.value}).eq('id',s.dataset.ticket);
+    if(error){say('admin-status','ذخیره وضعیت ناموفق بود. دوباره تلاش کن.','error');s.value=previous||'open';}
+    else{const record=adminTicketRecords.find(t=>t.id===s.dataset.ticket);if(record)record.status=s.value;say('admin-status','وضعیت تیکت به‌روزرسانی شد.','success');renderAdminTickets();}
+  }));
+}
+$('admin-ticket-search')?.addEventListener('input',()=>{activeAdminTicketQuery=$('admin-ticket-search').value.trim().toLocaleLowerCase('fa');renderAdminTickets();});
+$('admin-ticket-filter')?.addEventListener('change',()=>{activeAdminTicketFilter=$('admin-ticket-filter').value;renderAdminTickets();});
 async function loadAdmin(){
   const body=$('admin-tickets');if(!body)return;
   const {data,error}=await supabase.from('tickets').select('id,subject,category,status,created_at').order('created_at',{ascending:false}).limit(100);
-  if(error){body.innerHTML='<tr><td colspan="6">'+esc(error.message)+'</td></tr>';return;}
-  body.innerHTML=data.length?data.map(t=>'<tr><td>'+esc(t.id.slice(0,8))+'</td><td>'+esc(t.subject)+'</td><td>'+esc(t.category)+'</td><td>'+esc(t.status)+'</td><td>'+fmt(t.created_at)+'</td><td><select data-ticket="'+esc(t.id)+'" aria-label="وضعیت تیکت"><option value="open" '+(t.status==='open'?'selected':'')+'>باز</option><option value="in_progress" '+(t.status==='in_progress'?'selected':'')+'>در حال بررسی</option><option value="answered" '+(t.status==='answered'?'selected':'')+'>پاسخ داده شد</option><option value="closed" '+(t.status==='closed'?'selected':'')+'>بسته</option></select> <button class="btn secondary" data-ticket-thread="'+esc(t.id)+'">پاسخ</button></td></tr>').join(''):'<tr><td colspan="6">تیکتی وجود ندارد.</td></tr>';
-  body.querySelectorAll('[data-ticket-thread]').forEach(b=>b.addEventListener('click',()=>openTicketThread(b.dataset.ticketThread,true)));
-  body.querySelectorAll('select[data-ticket]').forEach(s=>s.addEventListener('change',async()=>{const {error}=await supabase.from('tickets').update({status:s.value}).eq('id',s.dataset.ticket);say('admin-status',error?'ذخیره وضعیت ناموفق بود: '+error.message:'وضعیت تیکت به‌روزرسانی شد.',error?'error':'success');}));
+  if(error){body.innerHTML='<tr><td colspan="6">دریافت تیکت‌ها ناموفق بود.</td></tr>';return;}
+  adminTicketRecords=data||[];renderAdminTickets();
   if(activeAdminRoles.some(role=>['owner','founder','supervisor','admin'].includes(role))) await loadAdminStaff();
 }
 async function loadAdminStaff(){
