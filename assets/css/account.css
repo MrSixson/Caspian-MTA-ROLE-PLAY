@@ -78,3 +78,9 @@ button,input{font:inherit}
 @media(max-width:850px){.account-layout{grid-template-columns:1fr;gap:28px;width:min(560px,calc(100% - 36px));padding:35px 0}.account-story{padding:10px 0 0;text-align:center}.story-kicker,.story-rule{justify-content:center}.story-mark{top:-10px;left:0;right:0;font-size:120px}.story-index{margin:28px 0 12px;text-align:center}.account-story h1{font-size:48px}.story-copy{margin:12px auto 20px;font-size:11px}.story-foot{display:none}.auth-card{padding:26px 24px 20px}.account-header,.account-footer{width:calc(100% - 36px)}}
 @media(max-width:480px){.account-header{height:72px}.brand-symbol{width:36px;height:36px;font-size:25px}.account-brand b{font-size:11px}.account-brand small{font-size:7px}.back-home{font-size:9px}.account-layout{padding:25px 0}.account-story h1{font-size:41px}.auth-card{padding:22px 17px 18px}.auth-heading{margin:24px 0 18px}.auth-heading h2{font-size:24px}.input-shell input{height:48px}.auth-options{font-size:8px}.account-footer{font-size:7px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Floating site tools on the dedicated account screen */
+.account-page .site-tools{position:fixed;z-index:8;inset-inline-end:18px;bottom:18px;display:flex;gap:7px}
+.account-page .site-tools button{border:1px solid rgba(244,201,107,.24);background:rgba(10,18,29,.92);color:#c4cbd2;padding:8px 12px;font:inherit;font-size:9px;backdrop-filter:blur(12px);cursor:pointer}
+.account-page .site-tools button:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-width:480px){.account-page .site-tools{inset-inline:10px;justify-content:center}.account-page .site-tools button{flex:1;max-width:110px}}
