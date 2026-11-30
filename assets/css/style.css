@@ -102,3 +102,13 @@ body{background:radial-gradient(ellipse at 50% -18%,#132033 0%,#070B12 52%);colo
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Shared accessibility and page utilities used by site-tools.js */
+.skip-link{position:absolute;top:8px;inset-inline-start:8px;z-index:100;background:var(--gold);color:#07101a;padding:8px 14px;transform:translateY(-150%);border-radius:8px}
+.skip-link:focus{transform:translateY(0)}
+.site-tools{position:fixed;z-index:30;inset-inline-end:18px;bottom:18px;display:flex;gap:8px;align-items:center}
+.site-tools button{border:1px solid var(--line);background:rgba(12,26,41,.96);color:var(--text);border-radius:999px;padding:9px 13px;font:inherit;font-size:11px;cursor:pointer;backdrop-filter:blur(12px)}
+.site-tools button:hover{border-color:var(--gold);color:var(--gold)}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:700px){.site-tools{inset-inline:12px;bottom:12px;justify-content:center}.site-tools button{flex:1;max-width:140px}}
+@media print{.site-header,.site-footer,.site-tools,.menu-toggle,.header-action{display:none!important}body{background:#fff!important;color:#111!important}.section-wrap{width:100%;max-width:none}a{color:#111;text-decoration:underline}}
