@@ -95,3 +95,14 @@ In repository Settings > Pages, select **Deploy from a branch**, choose `main` a
 - Supabase Auth Site URL and Redirect URLs must include the final GitHub Pages URL. For this repository, use `https://mrsixson.github.io/Caspian-MTA-ROLE-PLAY/` as Site URL and allow `https://mrsixson.github.io/Caspian-MTA-ROLE-PLAY/**`.
 - Ensure Email provider is enabled and Confirm email is enabled before public registration. Supabase Auth provider and URL settings are not writable through the connected database tools.
 - Create the first owner via the account page, then assign the `owner` role using the private one-time bootstrap helper described in `backend/README.md`. Never place a service-role key in the site or repository.
+
+
+### Staff avatar uploads
+- Admins can upload PNG/JPG/WEBP/AVIF images up to 5 MB directly into the public `staff-avatars` bucket.
+- Storage upload, replacement and deletion permissions are enforced by Storage RLS using the approved Caspian staff roles.
+- Public staff directory reads the resulting public object URL. The optional HTTPS URL field remains available for externally hosted avatars.
+
+### GitHub Pages deployment
+- `.github/workflows/deploy-pages.yml` deploys the static website from `main` using GitHub Actions.
+- One-time repository setup is required: Settings → Pages → Build and deployment → Source → GitHub Actions.
+- Default project URL: `https://mrsixson.github.io/Caspian-MTA-ROLE-PLAY/`.
