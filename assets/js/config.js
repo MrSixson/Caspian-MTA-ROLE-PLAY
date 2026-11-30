@@ -3,7 +3,7 @@
 window.CASPIAN_CONFIG = {
   supabaseUrl: "https://snzrtwvetwlajhyoebag.supabase.co",
   supabasePublishableKey: "sb_publishable_FJjOIbqcgU8tCC-V3v0wDg_XbhgAaQA",
-  donationUrl: "",
+  donationUrl: "https://donito.me/dj_caspian",
   discordUrl: "https://discord.gg/nevmNy93pN",
   teamspeakUrl: "https://caspian.mta.ir",
   instagramUrl: "https://instagram.com/caspinrp_mta"
