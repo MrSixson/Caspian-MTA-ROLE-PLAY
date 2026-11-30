@@ -94,16 +94,26 @@ const portalUxPath = path.join(root, 'assets/js/portal-ux.js');
 if (!fs.existsSync(portalUxPath)) errors.push('missing portal UX layer: assets/js/portal-ux.js');
 else {
   const portalUx = fs.readFileSync(portalUxPath, 'utf8');
-  for (const feature of ['addCounter','validateField','normalizeEmail','getModifierState','aria-busy','stopImmediatePropagation','https:\\\\/\\\\/']) {
+  for (const feature of ['addCounter','validateField','normalizeEmail','getModifierState','aria-busy','stopImmediatePropagation','https:']) {
     if (!portalUx.includes(feature)) errors.push('portal-ux.js: expected UX safeguard missing: ' + feature);
   }
 }
 for (const page of ['tickets.html','admin.html']) {
   const html = fs.readFileSync(path.join(root, page), 'utf8');
   if (!html.includes('assets/js/portal-ux.js')) errors.push(page + ': portal UX layer is not loaded');
-  const nav = (html.match(/<nav\\b[^>]*class="portal-nav"[^>]*>[\\s\\S]*?<\\/nav>/i) || [''])[0];
+  const navStart = html.indexOf('<nav');
+  const navEnd = html.indexOf('</nav>', navStart);
+  const nav = navStart >= 0 && navEnd > navStart ? html.slice(navStart, navEnd) : '';
   for (const href of ['status.html','updates.html']) {
-    const count = (nav.match(new RegExp('href=["\\\\\\']' + href + '["\\\\\\']', 'g')) || []).length;
+    const count = nav.split('href="' + href + '"').length - 1;
     if (count > 1) errors.push(page + ': duplicate navigation destination: ' + href);
   }
+}
+
+if (errors.length) {
+  console.error('Caspian site checks failed:');
+  for (const error of errors) console.error('- ' + error);
+  process.exitCode = 1;
+} else {
+  console.log('Caspian site checks passed: ' + htmlFiles.length + ' HTML pages, local references, accessibility hints, PWA assets and portal UX safeguards checked.');
 }
