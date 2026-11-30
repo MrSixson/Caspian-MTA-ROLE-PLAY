@@ -72,3 +72,15 @@ In repository Settings > Pages, select **Deploy from a branch**, choose `main` a
 - Added client-side HTTPS validation for staff avatar URLs and clearer input-length feedback.
 - Removed duplicate status and updates navigation entries from the support and admin headers.
 - These are browser-side usability safeguards only; Supabase Row Level Security remains the actual authorization boundary.
+
+
+## Portal UX batch (30 Nov 2026, follow-up)
+- Added Persian ticket category and status labels in player/admin lists.
+- Added live character counters and minimum-length feedback to ticket and staff fields.
+- Added manual refresh controls for player tickets, admin tickets and the public staff directory.
+- Added close controls and Escape-key handling for ticket conversations.
+- Added accessible live status announcements for portal feedback messages.
+- Added safe broken-avatar fallback and responsive refresh controls.
+- Added auth-state refresh handling so ticket visibility follows sign-in/sign-out changes.
+- Removed duplicate navigation destinations found during review and added a CI check to prevent them returning.
+- All changes are client-side/static-site only; no Supabase schema, policy, account or production data was changed.
