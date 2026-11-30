@@ -8,7 +8,7 @@ Official Persian RTL website and community portal for Caspian RolePlay.
 - `contact.html` — verified community contact hub
 - `faq.html` — searchable Persian help center
 - `404.html` — branded not-found page
-- `tickets.html` — account sign-in/sign-up and player ticket submission
+- `account.html` — cinematic Supabase account registration, login and password recovery\n- `tickets.html` — player ticket submission and account access
 - `staff.html` — public staff and server-rank directory
 - `support.html` — official donation page (Donito only: https://donito.me/dj_caspian)
 - `admin.html` — restricted admin console for ticket status and staff profiles
@@ -84,3 +84,14 @@ In repository Settings > Pages, select **Deploy from a branch**, choose `main` a
 - Added auth-state refresh handling so ticket visibility follows sign-in/sign-out changes.
 - Removed duplicate navigation destinations found during review and added a CI check to prevent them returning.
 - All changes are client-side/static-site only; no Supabase schema, policy, account or production data was changed.
+
+
+## Account and Supabase storage setup (30 Nov 2026)
+- The dedicated Caspian Supabase project has five portal tables with RLS enabled and explicit ownership/staff policies.
+- Added the public `brand-assets` and `staff-avatars` storage buckets, each with a 5 MB limit and image MIME allowlists.
+- Storage object reads are public; uploads, replacements and deletes are limited by Storage RLS to authenticated owner/founder/supervisor/admin roles.
+- The official logo file itself still must be uploaded to `brand-assets/caspian-official-logo.png`; the bucket is ready, but no image was fabricated or substituted.
+- Added `account.html` with animated sign-in/sign-up, password strength feedback, password visibility, email confirmation redirect and password recovery.
+- Supabase Auth Site URL and Redirect URLs must include the final GitHub Pages URL. For this repository, use `https://mrsixson.github.io/Caspian-MTA-ROLE-PLAY/` as Site URL and allow `https://mrsixson.github.io/Caspian-MTA-ROLE-PLAY/**`.
+- Ensure Email provider is enabled and Confirm email is enabled before public registration. Supabase Auth provider and URL settings are not writable through the connected database tools.
+- Create the first owner via the account page, then assign the `owner` role using the private one-time bootstrap helper described in `backend/README.md`. Never place a service-role key in the site or repository.
