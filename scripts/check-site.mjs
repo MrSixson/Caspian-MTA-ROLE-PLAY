@@ -7,7 +7,7 @@ const errors = [];
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
-  const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/gi)].map((match) => match[1]);
+  const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map((match) => match[1]);
   const idSet = new Set(ids);
   if (ids.length !== idSet.size) errors.push(`${file}: duplicate HTML id found`);
   for (const match of html.matchAll(/href=["']#([^"']+)["']/gi)) {
