@@ -15,7 +15,7 @@ for (const file of htmlFiles) {
   }
   for (const match of html.matchAll(/(?:href|src)=["']([^"'#]+)(?:#[^"']*)?["']/gi)) {
     const target = match[1].trim();
-    if (!target || /^(https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(target)) continue;
+    if (!target || /^(https?:|mailto:|tel:|data:|javascript:|ts3server:|\/\/)/i.test(target)) continue;
     const clean = decodeURIComponent(target.split('?')[0]);
     const resolved = path.resolve(root, path.dirname(file), clean);
     if (!resolved.startsWith(root + path.sep) && resolved !== root) {
