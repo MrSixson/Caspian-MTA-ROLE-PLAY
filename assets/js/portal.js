@@ -265,3 +265,16 @@ if(supabase){
     }
   });
 }
+
+$('upload-brand-logo')?.addEventListener('click',async()=>{
+  if(!activeAdminRoles.some(role=>['owner','founder','supervisor','admin'].includes(role))){say('brand-logo-status','دسترسی لازم برای بارگذاری لوگو وجود ندارد.','error');return;}
+  const file=$('brand-logo-file')?.files?.[0];
+  if(!file){say('brand-logo-status','ابتدا فایل PNG لوگوی اصلی را انتخاب کن.','error');return;}
+  if(file.type!=='image/png'||file.size>5*1024*1024){say('brand-logo-status','فقط فایل PNG با حجم حداکثر ۵ مگابایت مجاز است.','error');return;}
+  const {data,error}=await supabase.storage.from('brand-assets').upload('caspian-official-logo.png',file,{cacheControl:'3600',upsert:true,contentType:'image/png'});
+  if(error){say('brand-logo-status','بارگذاری لوگو ناموفق بود. دسترسی ذخیره‌سازی را بررسی کن.','error');return;}
+  const publicUrl=supabase.storage.from('brand-assets').getPublicUrl(data.path).data.publicUrl;
+  say('brand-logo-status','لوگوی رسمی با موفقیت بارگذاری شد. صفحه را تازه‌سازی کن.','success');
+  const link=$('brand-logo-public-url');
+  if(link){link.value=publicUrl;link.classList.remove('hidden');}
+});
