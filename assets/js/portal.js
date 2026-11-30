@@ -95,7 +95,6 @@ async function loadAdmin(){
   body.innerHTML=data.length?data.map(t=>'<tr><td>'+esc(t.id.slice(0,8))+'</td><td>'+esc(t.subject)+'</td><td>'+esc(t.category)+'</td><td>'+esc(t.status)+'</td><td>'+fmt(t.created_at)+'</td><td><select data-ticket="'+esc(t.id)+'" aria-label="وضعیت تیکت"><option value="open" '+(t.status==='open'?'selected':'')+'>باز</option><option value="in_progress" '+(t.status==='in_progress'?'selected':'')+'>در حال بررسی</option><option value="answered" '+(t.status==='answered'?'selected':'')+'>پاسخ داده شد</option><option value="closed" '+(t.status==='closed'?'selected':'')+'>بسته</option></select> <button class="btn secondary" data-ticket-thread="'+esc(t.id)+'">پاسخ</button></td></tr>').join(''):'<tr><td colspan="6">تیکتی وجود ندارد.</td></tr>';
   body.querySelectorAll('[data-ticket-thread]').forEach(b=>b.addEventListener('click',()=>openTicketThread(b.dataset.ticketThread,true)));
   body.querySelectorAll('select[data-ticket]').forEach(s=>s.addEventListener('change',async()=>{const {error}=await supabase.from('tickets').update({status:s.value}).eq('id',s.dataset.ticket);say('admin-status',error?'ذخیره وضعیت ناموفق بود: '+error.message:'وضعیت تیکت به‌روزرسانی شد.',error?'error':'success');}));
-  const {data:setting}=await supabase.from('site_settings').select('value').eq('key','donation_url').maybeSingle();if(setting?.value)$('donation-url').value=setting.value;
   if(activeAdminRoles.some(role=>['owner','founder','supervisor','admin'].includes(role))) await loadAdminStaff();
 }
 async function loadAdminStaff(){
@@ -118,12 +117,6 @@ $('add-staff')?.addEventListener('click',async()=>{
   const {error}=await supabase.from('staff_profiles').insert({display_name,role_label,department,avatar_url:avatar_url||null,bio,sort_order,is_public:true});
   say('staff-status',error?'ثبت عضو ناموفق بود: '+error.message:'عضو تیم با موفقیت ثبت شد.',error?'error':'success');
   if(!error){$('staff-name').value='';$('staff-department').value='';$('staff-avatar').value='';$('staff-bio').value='';await loadAdminStaff();}
-});
-$('save-donation')?.addEventListener('click',async()=>{
-  const url=$('donation-url').value.trim();
-  if(url!=='https://donito.me/dj_caspian'){say('settings-status','برای امنیت پرداخت، فقط لینک رسمی Donito مجاز است.','error');return;}
-  const {error}=await supabase.from('site_settings').upsert({key:'donation_url',value:url,updated_at:new Date().toISOString()});
-  say('settings-status',error?'ذخیره نشد: '+error.message:'لینک حمایت ذخیره شد.',''+(error?'error':'success'));
 });
 function initDonation(){
   const btn=$('donate-button'),status=$('donation-status');if(!btn)return;
