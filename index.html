@@ -3,30 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07111f">
+  <meta name="theme-color" content="#070B12">
+  <meta property="og:title" content="Caspian RolePlay | Beyond the Ordinary">
+  <meta property="og:description" content="داستان تو، از اینجا شروع می‌شه. وارد دنیای نقش‌آفرینی کاسپین شو.">
+  <meta property="og:type" content="website">
   <meta name="description" content="وب‌سایت رسمی سرور Caspian RolePlay؛ تجربه‌ای متفاوت از نقش‌آفرینی در دنیای MTA.">
   <title>Caspian RolePlay | دنیای تو، داستان تو</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
-<body>
+<body><a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Caspian RolePlay">
-      <span class="brand-mark">C<span>·</span></span>
+      <img class="brand-logo" src="https://snzrtwvetwlajhyoebag.supabase.co/storage/v1/object/public/brand-assets/caspian-official-logo.png" alt="لوگوی رسمی کاسپین" width="48" height="48" decoding="async" onerror="this.hidden=true">
       <span class="brand-copy"><strong>CASPIAN</strong><small>ROLEPLAY</small></span>
     </a>
     <button class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="main-nav" aria-label="منوی اصلی">
-      <a class="active" href="#home">خانه</a><a href="#features">ویژگی‌ها</a><a href="#world">دنیای کاسپین</a><a href="#start">شروع بازی</a><a href="#community">ارتباط با ما</a><a href="support.html">حمایت مالی</a><a href="tickets.html">ثبت تیکت</a>
+      <a class="active" href="#home">خانه</a><a href="#features">ویژگی‌ها</a><a href="#world">دنیای کاسپین</a><a href="staff.html">تیم</a><a href="guide.html">راهنمای ورود</a><a href="faq.html">سؤالات پرتکرار</a><a href="#start">شروع بازی</a><a href="#community">ارتباط با ما</a><a href="support.html">حمایت مالی</a><a href="contact.html">ارتباط</a><a href="account.html">ورود / ثبت‌نام</a><a href="tickets.html">ثبت تیکت</a><a href="status.html">وضعیت سرویس‌ها</a><a href="updates.html">اخبار و تغییرات</a>
     </nav>
     <a class="header-action" href="admin.html">پنل مدیریت <span>↗</span></a>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero section-wrap" id="home">
       <div class="hero-copy">
         <div class="eyebrow"><i></i> دنیای نقش‌آفرینی کاسپین</div>
@@ -36,15 +41,15 @@
           <a class="btn btn-primary" href="#start">چطور وارد بازی بشم؟ <span>←</span></a>
           <a class="btn btn-ghost" href="#world">کشف دنیای کاسپین</a>
         </div>
-        <div class="hero-note"><span class="pulse-dot"></span> تجربه‌ای ساخته‌شده برای جامعه‌ای واقعی از RolePlayerها</div>
+        <div class="hero-note"><span class="pulse-dot"></span> Beyond the Ordinary · ساخته‌شده برای جامعه‌ای واقعی از RolePlayerها</div>
       </div>
       <div class="hero-art" aria-label="تصویر گرافیکی شهر در شب">
         <div class="city-sky"></div><div class="city-haze"></div><div class="city-grid"></div>
         <div class="city-sun"></div><div class="city-beam beam-one"></div><div class="city-beam beam-two"></div>
         <div class="cityline city-back"></div><div class="cityline city-mid"></div><div class="cityline city-front"></div>
         <div class="art-grid"></div><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
-        <div class="art-monogram">C</div><div class="hero-scan"></div>
-        <div class="hud hud-top"><span>CASPIAN CITY</span><b>LIVE WORLD / 01</b></div>
+        <div class="art-monogram" aria-hidden="true">CASPIAN</div><div class="hero-scan"></div>
+        <div class="hud hud-top"><span>CASPIAN CITY</span><b>ROLEPLAY WORLD / 01</b></div>
         <div class="hud hud-side"><i></i><i></i><i></i><i></i></div>
         <div class="art-caption"><span>YOUR CITY</span><b>YOUR STORY</b><small>CASPIAN ROLEPLAY</small></div>
         <div class="art-line"></div>
@@ -106,7 +111,7 @@
         <div><div class="section-kicker">STAY CONNECTED <span>04</span></div><h2>کاسپین،<br><em>بیرون از بازی هم ادامه داره.</em></h2><p>خبرها، اطلاعیه‌ها و اتفاقات جامعه را از کانال‌های رسمی دنبال کن.</p></div>
         <div class="social-links reveal">
           <a href="https://discord.gg/nevmNy93pN" target="_blank" rel="noopener"><span class="social-symbol">◉</span><span><b>Discord</b><small>جامعه و اطلاعیه‌ها</small></span><i>↗</i></a>
-          <a href="https://caspian.mta.ir" target="_blank" rel="noopener"><span class="social-symbol">⌁</span><span><b>TeamSpeak</b><small>گفت‌وگو با اعضای کاسپین</small></span><i>↗</i></a>
+          <a href="ts3server://Caspian.mta.ir" rel="noopener"><span class="social-symbol">⌁</span><span><b>TeamSpeak</b><small>گفت‌وگو با اعضای کاسپین</small></span><i>↗</i></a>
           <a href="https://instagram.com/caspinrp_mta" target="_blank" rel="noopener"><span class="social-symbol">◎</span><span><b>Instagram</b><small>@caspinrp_mta</small></span><i>↗</i></a>
         </div>
       </div>
@@ -114,10 +119,10 @@
   </main>
 
   <footer class="site-footer section-wrap">
-    <div class="footer-tools"><a href="staff.html">تیم و رتبه‌ها</a><a href="tickets.html">ثبت تیکت</a><a href="support.html">حمایت مالی</a><a href="admin.html">مدیریت سایت</a></div><a class="brand footer-brand" href="#home"><span class="brand-mark">C<span>·</span></span><span class="brand-copy"><strong>CASPIAN</strong><small>ROLEPLAY</small></span></a>
+    <div class="footer-tools"><a href="staff.html">تیم و رتبه‌ها</a><a href="guide.html">راهنمای ورود</a><a href="faq.html">سؤالات پرتکرار</a><a href="tickets.html">ثبت تیکت</a><a href="support.html">حمایت مالی</a><a href="admin.html">مدیریت سایت</a></div><a class="brand footer-brand" href="#home"><img class="brand-logo" src="https://snzrtwvetwlajhyoebag.supabase.co/storage/v1/object/public/brand-assets/caspian-official-logo.png" alt="لوگوی رسمی کاسپین" width="42" height="42" loading="lazy" decoding="async" onerror="this.hidden=true"><span class="brand-copy"><strong>CASPIAN</strong><small>ROLEPLAY</small></span></a>
     <p>ساخته‌شده برای روایت داستان‌هایی که فراموش نمی‌شوند.</p>
     <span class="copyright">© <span id="year"></span> CASPIAN ROLEPLAY</span>
   </footer>
-  <script src="assets/js/main.js"></script>
-</body>
+  <script src="assets/js/main.js" defer></script>
+<script src="assets/js/site-tools.js" defer></script></body>
 </html>

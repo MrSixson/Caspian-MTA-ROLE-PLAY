@@ -20,7 +20,10 @@ if (year) year.textContent = new Date().getFullYear();
 
 // Reveal sections as they enter the viewport.
 const revealTargets = document.querySelectorAll('.reveal, .reveal-group');
-if ('IntersectionObserver' in window) {
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduceMotion) {
+  revealTargets.forEach((element) => element.classList.add('is-visible'));
+} else if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -60,4 +63,22 @@ if ('IntersectionObserver' in window) {
     });
   }, { rootMargin: '-35% 0px -55% 0px' });
   sections.forEach((section) => sectionObserver.observe(section));
+}
+
+
+// Close the mobile navigation with Escape and when focus leaves the menu.
+if (toggle && nav) {
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (!nav.contains(event.target) && !toggle.contains(event.target) && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
 }

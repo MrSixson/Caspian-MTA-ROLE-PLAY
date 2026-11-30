@@ -65,3 +65,63 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .support-band-copy{max-width:620px}.support-band h2{font-size:25px;margin:9px 0}.support-band p{font-size:11px;color:var(--muted);margin:0;line-height:2}
 .support-band-actions{display:flex;gap:10px;flex-wrap:wrap}.footer-tools{display:flex;gap:17px;flex-wrap:wrap}.footer-tools a{font-size:10px;color:#91a1b2}.footer-tools a:hover{color:var(--gold)}
 @media(max-width:680px){.support-band{margin-top:55px;margin-bottom:55px;padding:25px 20px;display:block}.support-band h2{font-size:21px}.support-band-actions{margin-top:20px}.footer-tools{order:4;width:100%;gap:13px}.site-footer{justify-content:space-between}}
+
+/* CASPIAN BRAND REFINEMENT — premium carbon / metallic gold */
+:root{--bg:#070B12;--panel:#0B1220;--panel2:#101B2B;--blue:#F4C96B;--blue2:#B18A3E;--gold:#F4C96B;--text:#F4F2EC;--muted:#9BA7B5;--line:rgba(244,201,107,.16);--deep:#05080E;--electric:#F4C96B}
+body{background:radial-gradient(ellipse at 50% -18%,#132033 0%,#070B12 52%);color:var(--text)}
+.site-header{background:rgba(7,11,18,.88);border-bottom-color:rgba(244,201,107,.18)}
+.brand-logo{display:block;width:48px;height:48px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 5px 16px rgba(244,201,107,.12))}
+.footer-brand .brand-logo{width:42px;height:42px}
+.brand-mark{display:none}
+.main-nav a:hover,.main-nav a.active{color:#F4C96B}
+.header-action{border-color:rgba(244,201,107,.5);color:#F4C96B}
+.eyebrow,.section-kicker,.mini-label,.art-caption span{color:#F4C96B}
+.eyebrow i{background:#F4C96B}
+.hero h1 span,.intro h2 em,.world-heading h2 em,.start-copy h2 em,.community-inner h2 em{color:#F4C96B}
+.btn-primary{background:#F4C96B;color:#11151B;box-shadow:0 10px 34px rgba(244,201,107,.14)}
+.btn-primary:hover{background:#ffdc91}
+.hero-art{border-color:rgba(244,201,107,.24);background:linear-gradient(155deg,#142338,#08111D 68%);box-shadow:0 35px 100px rgba(0,0,0,.45),0 0 70px rgba(244,201,107,.055)}
+.city-sky{background:radial-gradient(ellipse at 50% 68%,rgba(54,91,117,.3),transparent 40%),radial-gradient(ellipse at 75% 20%,rgba(244,201,107,.12),transparent 30%),linear-gradient(180deg,#081422,#102237 58%,#070B12)}
+.art-orbit{border-color:rgba(244,201,107,.28)}
+.art-line{background:linear-gradient(transparent,rgba(244,201,107,.35),transparent)}
+.art-caption b{color:#F5F0E5}
+.hud-top b,.feature-icon,.world-card-top b,.text-link{color:#F4C96B}
+.feature-card:hover{border-color:rgba(244,201,107,.42)}
+.feature-card.featured{background:linear-gradient(145deg,#17263A,#0B1220)}
+.world-card:hover{border-color:rgba(244,201,107,.42);background:linear-gradient(150deg,rgba(35,45,57,.9),rgba(9,17,29,.97))}
+.card-line{background:#F4C96B}
+.start-panel{border-color:rgba(244,201,107,.22);background:radial-gradient(ellipse at 12% 10%,rgba(244,201,107,.1),transparent 48%),linear-gradient(110deg,#142338,#0B1220 65%)}
+.social-links a:hover{border-color:rgba(244,201,107,.35)}
+.support-band{border-color:rgba(244,201,107,.25);background:radial-gradient(ellipse at 10% 50%,rgba(244,201,107,.1),transparent 55%),linear-gradient(110deg,#142338,#0B1220)}
+.pulse-dot{background:#F4C96B;box-shadow:0 0 10px rgba(244,201,107,.45)}
+@media(max-width:680px){.brand-logo{width:39px;height:39px}.footer-brand .brand-logo{width:38px;height:38px}}
+
+/* Accessibility: preserve a calm, usable experience for reduced-motion users. */
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* Shared accessibility and page utilities used by site-tools.js */
+.skip-link{position:absolute;top:8px;inset-inline-start:8px;z-index:100;background:var(--gold);color:#07101a;padding:8px 14px;transform:translateY(-150%);border-radius:8px}
+.skip-link:focus{transform:translateY(0)}
+.site-tools{position:fixed;z-index:30;inset-inline-end:18px;bottom:18px;display:flex;gap:8px;align-items:center}
+.site-tools button{border:1px solid var(--line);background:rgba(12,26,41,.96);color:var(--text);border-radius:999px;padding:9px 13px;font:inherit;font-size:11px;cursor:pointer;backdrop-filter:blur(12px)}
+.site-tools button:hover{border-color:var(--gold);color:var(--gold)}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:700px){.site-tools{inset-inline:12px;bottom:12px;justify-content:center}.site-tools button{flex:1;max-width:140px}}
+@media print{.site-header,.site-footer,.site-tools,.menu-toggle,.header-action{display:none!important}body{background:#fff!important;color:#111!important}.section-wrap{width:100%;max-width:none}a{color:#111;text-decoration:underline}}
+
+/* Global search and network status */
+.site-search-dialog{width:min(560px,calc(100% - 28px));max-height:min(78vh,720px);padding:24px;border:1px solid var(--line);border-radius:16px;background:#0B1220;color:var(--text);box-shadow:0 24px 90px rgba(0,0,0,.65)}
+.site-search-dialog::backdrop{background:rgba(2,6,12,.78);backdrop-filter:blur(5px)}
+.site-search-dialog h2{margin:0 0 16px;font-size:19px;color:var(--gold)}
+.site-search-dialog input{width:100%;min-height:48px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#070D17;color:var(--text);font:inherit}
+.search-count{font-size:11px;color:var(--muted);margin:12px 0}
+.search-results{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px;max-height:42vh;overflow:auto}
+.search-results a{display:block;padding:11px 13px;border:1px solid var(--line);border-radius:8px}
+.search-results a:hover,.search-results a:focus-visible{border-color:var(--gold);color:var(--gold)}
+.network-status{position:fixed;z-index:60;inset-inline:12px;top:12px;margin:auto;width:fit-content;max-width:calc(100% - 24px);padding:10px 16px;border:1px solid var(--gold);border-radius:10px;background:#101B2B;color:var(--text);font-size:12px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.network-status[hidden]{display:none}
+@media(max-width:700px){.site-search-dialog{padding:18px}.network-status{font-size:11px}}
