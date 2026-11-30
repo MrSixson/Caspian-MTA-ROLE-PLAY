@@ -25,7 +25,7 @@ Do not connect this site to the existing DJ Caspian Supabase project. The Caspia
 3. `assets/js/config.js` contains only the project URL and publishable key. Never place a service-role/secret key in browser code.
 4. Create the first owner account from `tickets.html`, then copy its Auth user UUID from Supabase Authentication > Users.
 5. Follow `backend/README.md` to assign the initial `owner` role using the Python helper from a private machine.
-6. Sign in at `admin.html`, add the approved staff list and official donation URL.
+6. Sign in at `admin.html` and add the approved staff list. The public support page uses a fixed Donito destination.
 7. Test a normal player account and a staff account before public launch.
 
 ## Security notes
