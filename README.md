@@ -106,3 +106,5 @@ In repository Settings > Pages, select **Deploy from a branch**, choose `main` a
 - `.github/workflows/deploy-pages.yml` deploys the static website from `main` using GitHub Actions.
 - One-time repository setup is required: Settings → Pages → Build and deployment → Source → GitHub Actions.
 - Default project URL: `https://mrsixson.github.io/Caspian-MTA-ROLE-PLAY/`.
+
+- The admin console includes a protected uploader for the exact official PNG logo at `brand-assets/caspian-official-logo.png`; after upload, the existing homepage URL resolves without a code edit.
