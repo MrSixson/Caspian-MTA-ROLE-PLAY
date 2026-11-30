@@ -112,7 +112,9 @@ async function initAdmin(){
     try { login=await supabase.auth.signInWithPassword({email,password}); }
     catch(error){say('admin-status','ارتباط با سرویس ورود برقرار نشد. دوباره تلاش کن.','error');return;}
     if(login.error){say('admin-status','ورود مدیر ناموفق بود. ایمیل و رمز عبور را بررسی کن.','error');return;}
-    const {data:roles,error:roleError}=await supabase.from('user_roles').select('role').eq('user_id',(await currentUser()).id);
+    const signedInUser=login.data?.user || await currentUser();
+    if(!signedInUser){await supabase.auth.signOut();say('admin-status','نشست ورود تأیید نشد. دوباره وارد شو.','error');return;}
+    const {data:roles,error:roleError}=await supabase.from('user_roles').select('role').eq('user_id',signedInUser.id);
     if(roleError||!roles?.length){await supabase.auth.signOut();say('admin-status','این حساب هیچ دسترسی مدیریتی ثبت‌شده‌ای ندارد.','error');return;}
     const allowed=roles.some(x=>['owner','founder','supervisor','admin','moderator','support'].includes(x.role));
     activeAdminRoles=roles.map(x=>x.role);
