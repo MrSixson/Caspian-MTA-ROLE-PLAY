@@ -25,8 +25,8 @@ function renderMyTickets(){
 $('my-ticket-search')?.addEventListener('input',renderMyTickets);
 $('my-ticket-filter')?.addEventListener('change',renderMyTickets);
 async function updateTicketView(){
-  const user=await currentUser(); const panel=$('ticket-panel'), mine=$('my-tickets'), out=$('sign-out');
-  if(panel) panel.classList.toggle('hidden',!user); if(mine) mine.classList.toggle('hidden',!user); if(out) out.classList.toggle('hidden',!user);
+  const user=await currentUser(); const panel=$('ticket-panel'), mine=$('my-tickets'), out=$('sign-out'), gate=$('account-gate');
+  if(panel) panel.classList.toggle('hidden',!user); if(mine) mine.classList.toggle('hidden',!user); if(out) out.classList.toggle('hidden',!user); if(gate) gate.classList.toggle('hidden',Boolean(user));
   if($('auth-status')) say('auth-status',user?'وارد شدی: '+user.email:'برای ثبت و مشاهده تیکت ابتدا وارد حساب شو.',user?'success':'');
   if(user && $('ticket-list')){
     const {data,error}=await supabase.from('tickets').select('id,subject,category,status,created_at').order('created_at',{ascending:false});
