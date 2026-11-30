@@ -4,11 +4,15 @@ Official Persian RTL website and community portal for Caspian RolePlay.
 
 ## Frontend
 - `index.html` — cinematic homepage
+- `guide.html` — Persian player onboarding guide
+- `faq.html` — searchable Persian help center
+- `404.html` — branded not-found page
 - `tickets.html` — account sign-in/sign-up and player ticket submission
 - `staff.html` — public staff and server-rank directory
 - `support.html` — official donation page (Donito only: https://donito.me/dj_caspian)
 - `admin.html` — restricted admin console for ticket status and staff profiles
 - `assets/css/` — responsive visual system
+- `assets/js/faq.js` — client-side FAQ search
 - `assets/js/` — navigation, Supabase portal logic and safe public config
 
 ## Backend and database
