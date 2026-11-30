@@ -102,6 +102,29 @@ for (const page of ['tickets.html','admin.html']) {
   }
 }
 
+
+const accountPath = path.join(root, 'account.html');
+if (!fs.existsSync(accountPath)) errors.push('missing account page: account.html');
+else {
+  const account = fs.readFileSync(accountPath, 'utf8');
+  for (const required of ['assets/css/account.css','assets/js/account.js','noindex,nofollow','auth-email','auth-password','auth-confirm','forgot-password']) {
+    if (!account.includes(required)) errors.push('account.html: missing required auth feature: ' + required);
+  }
+  if (!account.includes('name="referrer"')) errors.push('account.html: referrer policy is missing');
+}
+const accountJsPath = path.join(root, 'assets/js/account.js');
+if (!fs.existsSync(accountJsPath)) errors.push('missing account auth script');
+else {
+  const accountJs = fs.readFileSync(accountJsPath, 'utf8');
+  for (const required of ['signUp','signInWithPassword','resetPasswordForEmail','updateUser','emailRedirectTo','PASSWORD_RECOVERY']) {
+    if (!accountJs.includes(required)) errors.push('account.js: missing auth flow: ' + required);
+  }
+}
+const accountCssPath = path.join(root, 'assets/css/account.css');
+if (!fs.existsSync(accountCssPath)) errors.push('missing account stylesheet');
+else if (!fs.readFileSync(accountCssPath, 'utf8').includes('prefers-reduced-motion')) errors.push('account.css: reduced-motion support is missing');
+if (!robots.includes('Disallow: /account.html')) errors.push('robots.txt: account page should not be indexed');
+
 if (errors.length) {
   console.error('Caspian site checks failed:');
   for (const error of errors) console.error('- ' + error);
