@@ -106,3 +106,15 @@ th{color:var(--gold)}
 .button-spinner{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-left-color:transparent;border-radius:50%;animation:caspian-spin .7s linear infinite}
 @keyframes caspian-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.button-spinner{animation:none;border-left-color:currentColor}}
+
+
+/* Portal UX batch 3 */
+.char-counter{display:block;margin-top:-3px;margin-bottom:8px;color:var(--muted);font-size:10px;text-align:left;direction:rtl}
+.char-counter.is-invalid{color:#e9a1a1}
+.char-counter.is-near-limit{color:var(--gold)}
+.portal-refresh{margin-bottom:14px}
+.thread-close{margin:-6px 0 16px}
+.image-unavailable{display:none!important}
+button:disabled{opacity:.55;cursor:wait;filter:saturate(.5)}
+.status:empty{display:none}
+@media(max-width:700px){.portal-refresh{width:100%;justify-content:center}.thread-close{width:auto}}
