@@ -9,7 +9,7 @@ const $ = (id) => document.getElementById(id);
 const say = (id, message, kind='') => { const el=$(id); if(el){el.textContent=message;el.className='status '+kind;} };
 const esc = (value='') => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = (value) => value ? new Date(value).toLocaleString('fa-IR') : '—';
-async function currentUser(){ if(!supabase) return null; const {data:{user}}=await supabase.auth.getUser(); return user; }
+async function currentUser(){ if(!supabase) return null; try { const {data,error}=await supabase.auth.getUser(); if(error) throw error; return data?.user||null; } catch(error) { console.error('Caspian auth session error:',error); return null; } }
 async function updateTicketView(){
   const user=await currentUser(); const panel=$('ticket-panel'), mine=$('my-tickets'), out=$('sign-out');
   if(panel) panel.classList.toggle('hidden',!user); if(mine) mine.classList.toggle('hidden',!user); if(out) out.classList.toggle('hidden',!user);
@@ -37,6 +37,7 @@ async function sendTicketMessage(staffMode){
   const field=$(staffMode?'admin-ticket-reply':'ticket-reply'),status=staffMode?'admin-reply-status':'reply-status',message=field.value.trim();
   if(message.length<1){say(status,'پیام خالی قابل ارسال نیست.','error');return;}
   const user=await currentUser();
+  if(!user){say(status,'نشست ورود معتبر نیست؛ دوباره وارد حساب شو.','error');return;}
   const {error}=await supabase.from('ticket_messages').insert({ticket_id:activeTicketId,author_id:user.id,message,is_staff:staffMode});
   if(error){say(status,'ارسال پیام ناموفق بود: '+error.message,'error');return;}
   field.value='';say(status,'پیام ارسال شد.','success');await loadTicketMessages();
@@ -47,9 +48,12 @@ async function authAction(mode){
   if(!supabase){say('auth-status','اتصال دیتابیس تنظیم نشده است. فایل assets/js/config.js باید با URL و کلید عمومی پروژه پر شود.','error');return;}
   const email=$('email')?.value.trim(),password=$('password')?.value;
   if(!email||!password){say('auth-status','ایمیل و رمز عبور را وارد کن.','error');return;}
-  const result=mode==='signup'?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});
-  if(result.error){say('auth-status',result.error.message,'error');return;}
-  say('auth-status',mode==='signup'?'حساب ساخته شد. اگر تأیید ایمیل فعال است، ایمیلت را بررسی کن.':'ورود موفق بود.','success');await updateTicketView();
+  let result;
+  try { result=mode==='signup'?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password}); }
+  catch(error){say('auth-status','ارتباط با سرویس ورود برقرار نشد. اتصال اینترنت را بررسی و دوباره تلاش کن.','error');return;}
+  if(result.error){say('auth-status','عملیات ورود یا ثبت‌نام انجام نشد. اطلاعات حساب و تنظیمات احراز هویت را بررسی کن.','error');return;}
+  if(mode==='signup' && !result.data?.session){say('auth-status','حساب ساخته شد. برای فعال شدن ورود، ایمیل تأیید را بررسی کن.','success');return;}
+  say('auth-status','ورود موفق بود.','success');await updateTicketView();
 }
 $('sign-in')?.addEventListener('click',()=>authAction('signin'));
 $('sign-up')?.addEventListener('click',()=>authAction('signup'));
@@ -75,8 +79,10 @@ async function initAdmin(){
   $('admin-sign-in').addEventListener('click',async()=>{
     if(!supabase){say('admin-status','تنظیمات Supabase تکمیل نشده است.','error');return;}
     const email=$('admin-email').value.trim(),password=$('admin-password').value;
-    const {error}=await supabase.auth.signInWithPassword({email,password});
-    if(error){say('admin-status',error.message,'error');return;}
+    let login;
+    try { login=await supabase.auth.signInWithPassword({email,password}); }
+    catch(error){say('admin-status','ارتباط با سرویس ورود برقرار نشد. دوباره تلاش کن.','error');return;}
+    if(login.error){say('admin-status','ورود مدیر ناموفق بود. ایمیل و رمز عبور را بررسی کن.','error');return;}
     const {data:roles,error:roleError}=await supabase.from('user_roles').select('role').eq('user_id',(await currentUser()).id);
     if(roleError||!roles?.length){await supabase.auth.signOut();say('admin-status','این حساب هیچ دسترسی مدیریتی ثبت‌شده‌ای ندارد.','error');return;}
     const allowed=roles.some(x=>['owner','founder','supervisor','admin','moderator','support'].includes(x.role));
@@ -120,8 +126,9 @@ $('add-staff')?.addEventListener('click',async()=>{
 });
 function initDonation(){
   const btn=$('donate-button'),status=$('donation-status');if(!btn)return;
-  if(cfg.donationUrl){btn.href=cfg.donationUrl;btn.classList.remove('hidden');if(status)status.textContent='درگاه رسمی پیکربندی شده است.';}
-  else if(supabase){supabase.from('site_settings').select('value').eq('key','donation_url').maybeSingle().then(({data})=>{if(data?.value){btn.href=data.value;btn.classList.remove('hidden');if(status)status.textContent='درگاه رسمی فعال است.';}});}
+  const officialDonationUrl='https://donito.me/dj_caspian';
+  btn.href=officialDonationUrl;btn.classList.remove('hidden');
+  if(status)status.textContent='مقصد رسمی حمایت: donito.me/dj_caspian';
 }
 if($('ticket-panel')){if(!ready)say('auth-status','برای فعال‌سازی ورود و تیکت، URL و کلید عمومی Supabase را در assets/js/config.js وارد کن.','error');else updateTicketView();}
 loadStaff();initAdmin();initDonation();
