@@ -84,3 +84,5 @@ button,input{font:inherit}
 .account-page .site-tools button{border:1px solid rgba(244,201,107,.24);background:rgba(10,18,29,.92);color:#c4cbd2;padding:8px 12px;font:inherit;font-size:9px;backdrop-filter:blur(12px);cursor:pointer}
 .account-page .site-tools button:hover{border-color:var(--gold);color:var(--gold)}
 @media(max-width:480px){.account-page .site-tools{inset-inline:10px;justify-content:center}.account-page .site-tools button{flex:1;max-width:110px}}
+
+.account-logo{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(244,201,107,.14))}
