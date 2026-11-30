@@ -5,6 +5,7 @@ Official Persian RTL website and community portal for Caspian RolePlay.
 ## Frontend
 - `index.html` — cinematic homepage
 - `guide.html` — Persian player onboarding guide
+- `contact.html` — verified community contact hub
 - `faq.html` — searchable Persian help center
 - `404.html` — branded not-found page
 - `tickets.html` — account sign-in/sign-up and player ticket submission
@@ -13,6 +14,7 @@ Official Persian RTL website and community portal for Caspian RolePlay.
 - `admin.html` — restricted admin console for ticket status and staff profiles
 - `assets/css/` — responsive visual system
 - `assets/js/faq.js` — client-side FAQ search
+- `assets/js/site-tools.js` — copy/share, back-to-top, password visibility and image loading helpers
 - `assets/js/` — navigation, Supabase portal logic and safe public config
 
 ## Backend and database
@@ -34,6 +36,7 @@ Do not connect this site to the existing DJ Caspian Supabase project. The Caspia
 
 ## Security notes
 - Ticket access is restricted by RLS to the ticket owner and authorized staff.
+- Player and admin ticket lists support client-side search and status filtering; status changes require confirmation.
 - Staff roles cannot be assigned from the public browser UI.
 - The Python bootstrap helper uses a service-role key only in a private local environment.
 - The donation page links only to the official Donito destination: https://donito.me/dj_caspian. No other payment route is permitted.
