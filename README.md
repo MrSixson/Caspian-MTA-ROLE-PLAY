@@ -52,3 +52,15 @@ In repository Settings > Pages, select **Deploy from a branch**, choose `main` a
 ## Automated checks
 - GitHub Actions runs `scripts/check-site.mjs` on pull requests and pushes to the main/development branches.
 - The workflow checks local HTML references, the official Donito destination, public Supabase configuration and JavaScript syntax.
+
+
+## Community portal improvements (30 Nov 2026)
+- Global Persian page search with `Ctrl+K` / `/` shortcuts, accessible dialog, and live result count.
+- Network connectivity feedback and resilient clipboard/share fallbacks.
+- Native mobile navigation close behavior for Escape and outside clicks.
+- Public PWA manifest and versioned offline cache for public information pages.
+- Authenticated `admin.html` and `tickets.html` are deliberately excluded from service-worker caching and crawler indexing.
+- Branded offline fallback, service-status transparency page, and official updates empty state.
+- Referrer policy, external-link safety normalization, image-alt checks, PWA manifest validation, and service-worker syntax checks.
+- The service status page does not claim live server health or player counts until a trusted status endpoint is configured.
+- The updates page does not invent announcements; it remains empty until approved content is published.
