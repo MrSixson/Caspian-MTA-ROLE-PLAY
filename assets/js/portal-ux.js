@@ -85,7 +85,8 @@
       'reply-status':['send-ticket-reply'],
       'admin-status':['admin-sign-in'],
       'admin-reply-status':['send-admin-reply'],
-      'staff-status':['add-staff'],\n      'brand-logo-status':['upload-brand-logo']
+      'staff-status':['add-staff'],
+      'brand-logo-status':['upload-brand-logo']
     };
     (linked[statusId] || []).forEach((id) => {
       const button = $(id);
@@ -147,13 +148,16 @@
         button.id === 'create-ticket' ? ['subject','message'] :
         button.id === 'send-ticket-reply' ? ['ticket-reply'] :
         button.id === 'send-admin-reply' ? ['admin-ticket-reply'] :
-        button.id === 'add-staff' ? ['staff-name','staff-department','staff-avatar','staff-avatar-file','staff-bio','staff-order'] :\n        button.id === 'upload-brand-logo' ? ['brand-logo-file'] : [];
+        button.id === 'add-staff' ? ['staff-name','staff-department','staff-avatar','staff-avatar-file','staff-bio','staff-order'] :
+        button.id === 'upload-brand-logo' ? ['brand-logo-file'] : [];
       let valid = true;
       fields.forEach((id) => {
         const field = $(id);
         if (!field) return;
         if (field.type === 'email') normalizeEmail(field);
-        if (field.id === 'brand-logo-file' && field.files?.[0] && (field.files[0].type !== 'image/png' || field.files[0].size > 5*1024*1024)) {\n          field.setCustomValidity('فقط فایل PNG با حجم حداکثر ۵ مگابایت مجاز است.');\n        } else if (field.id === 'staff-avatar' && field.value.trim() && !/^https:\/\//i.test(field.value.trim())) {
+        if (field.id === 'brand-logo-file' && field.files?.[0] && (field.files[0].type !== 'image/png' || field.files[0].size > 5*1024*1024)) {
+          field.setCustomValidity('فقط فایل PNG با حجم حداکثر ۵ مگابایت مجاز است.');
+        } else if (field.id === 'staff-avatar' && field.value.trim() && !/^https:\/\//i.test(field.value.trim())) {
           field.setCustomValidity('لینک تصویر باید با HTTPS شروع شود.');
         } else if (field.id === 'staff-avatar-file' && field.files?.[0] && (!['image/png','image/jpeg','image/webp','image/avif'].includes(field.files[0].type) || field.files[0].size > 5*1024*1024)) {
           field.setCustomValidity('تصویر باید PNG، JPG، WEBP یا AVIF و حداکثر ۵ مگابایت باشد.');
