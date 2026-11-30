@@ -7,6 +7,12 @@ const errors = [];
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
+  const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/gi)].map((match) => match[1]);
+  const idSet = new Set(ids);
+  if (ids.length !== idSet.size) errors.push(`${file}: duplicate HTML id found`);
+  for (const match of html.matchAll(/href=["']#([^"']+)["']/gi)) {
+    if (!idSet.has(match[1])) errors.push(`${file}: missing in-page anchor target: #${match[1]}`);
+  }
   for (const match of html.matchAll(/(?:href|src)=["']([^"'#]+)(?:#[^"']*)?["']/gi)) {
     const target = match[1].trim();
     if (!target || /^(https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(target)) continue;
@@ -27,7 +33,7 @@ if (/href=["']https?:\/\/(?!donito\.me\/dj_caspian)[^"']+["'][^>]*(?:پرداخ�
 }
 
 const config = fs.readFileSync(path.join(root, 'assets/js/config.js'), 'utf8');
-if (/(?:service[_-]?role|secret)[_-]?key\\s*[:=]\\s*[\"'][^\"']{12,}/i.test(config)) errors.push('config.js: possible secret/service-role key found');
+if (/(?:service[_-]?role|secret)[_-]?key\s*[:=]\s*["'][^"']{12,}/i.test(config)) errors.push('config.js: possible secret/service-role key found');
 if (!config.includes('sb_publishable_')) errors.push('config.js: expected Supabase publishable key is missing');
 
 if (errors.length) {
