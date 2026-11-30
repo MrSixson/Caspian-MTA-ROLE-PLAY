@@ -47,3 +47,8 @@ Open `index.html` for the static homepage. Portal authentication and database-ba
 
 ## Publish with GitHub Pages
 In repository Settings > Pages, select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
+
+
+## Automated checks
+- GitHub Actions runs `scripts/check-site.mjs` on pull requests and pushes to the main/development branches.
+- The workflow checks local HTML references, the official Donito destination, public Supabase configuration and JavaScript syntax.
