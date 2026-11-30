@@ -8,7 +8,8 @@ Official Persian RTL website and community portal for Caspian RolePlay.
 - `contact.html` — verified community contact hub
 - `faq.html` — searchable Persian help center
 - `404.html` — branded not-found page
-- `account.html` — cinematic Supabase account registration, login and password recovery\n- `tickets.html` — player ticket submission and account access
+- `account.html` — cinematic Supabase account registration, login and password recovery
+- `tickets.html` — player ticket submission and account access
 - `staff.html` — public staff and server-rank directory
 - `support.html` — official donation page (Donito only: https://donito.me/dj_caspian)
 - `admin.html` — restricted admin console for ticket status and staff profiles
