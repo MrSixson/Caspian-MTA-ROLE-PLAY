@@ -125,6 +125,24 @@ if (!fs.existsSync(accountCssPath)) errors.push('missing account stylesheet');
 else if (!fs.readFileSync(accountCssPath, 'utf8').includes('prefers-reduced-motion')) errors.push('account.css: reduced-motion support is missing');
 if (!robots.includes('Disallow: /account.html')) errors.push('robots.txt: account page should not be indexed');
 
+
+const deployWorkflow = path.join(root, '.github/workflows/deploy-pages.yml');
+if (!fs.existsSync(deployWorkflow)) errors.push('missing GitHub Pages deployment workflow');
+else {
+  const workflow = fs.readFileSync(deployWorkflow, 'utf8');
+  for (const required of ['actions/configure-pages@v5','actions/upload-pages-artifact@v4','actions/deploy-pages@v4','branches: [main]','pages: write','id-token: write']) {
+    if (!workflow.includes(required)) errors.push('deploy-pages.yml: missing deployment configuration: ' + required);
+  }
+}
+const storageMigration = path.join(root, 'supabase/migrations/20261130164404_caspian_public_asset_storage.sql');
+if (!fs.existsSync(storageMigration)) errors.push('missing recorded Supabase storage migration');
+else {
+  const sql = fs.readFileSync(storageMigration, 'utf8');
+  for (const required of ['brand-assets','staff-avatars','Caspian admins upload staff avatars','Caspian admins upload brand assets']) {
+    if (!sql.includes(required)) errors.push('storage migration: missing bucket/policy: ' + required);
+  }
+}
+
 if (errors.length) {
   console.error('Caspian site checks failed:');
   for (const error of errors) console.error('- ' + error);
