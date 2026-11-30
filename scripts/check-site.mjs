@@ -126,6 +126,11 @@ else if (!fs.readFileSync(accountCssPath, 'utf8').includes('prefers-reduced-moti
 if (!robots.includes('Disallow: /account.html')) errors.push('robots.txt: account page should not be indexed');
 
 
+const adminHtml = fs.readFileSync(path.join(root, 'admin.html'), 'utf8');
+if (!adminHtml.includes('id="upload-brand-logo"') || !adminHtml.includes('id="brand-logo-file"')) errors.push('admin.html: official logo upload controls are missing');
+const portalJs = fs.readFileSync(path.join(root, 'assets/js/portal.js'), 'utf8');
+if (!portalJs.includes("storage.from('brand-assets').upload") || !portalJs.includes("storage.from('staff-avatars').upload")) errors.push('portal.js: Supabase Storage upload flows are missing');
+
 const deployWorkflow = path.join(root, '.github/workflows/deploy-pages.yml');
 if (!fs.existsSync(deployWorkflow)) errors.push('missing GitHub Pages deployment workflow');
 else {
