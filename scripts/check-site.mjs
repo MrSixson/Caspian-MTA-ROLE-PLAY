@@ -59,7 +59,9 @@ try {
 
 const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 if (!serviceWorker.includes('Never cache authenticated or personal portal pages') ||
-    !/\/(?:admin|tickets)\.html$/.test('/admin.html') ||
+    !serviceWorker.includes('url.pathname') ||
+    !serviceWorker.includes('admin') ||
+    !serviceWorker.includes('tickets') ||
     /['"]\.\/(?:admin|tickets)\.html['"]/.test(serviceWorker)) {
   errors.push('sw.js: authenticated portal pages are not safely excluded from cache');
 }
