@@ -2,4 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /tickets.html
-Disallow: /account.html\n
+Disallow: /account.html\nDisallow: /Caspian-MTA-ROLE-PLAY/admin.html
+Disallow: /Caspian-MTA-ROLE-PLAY/tickets.html
+Disallow: /Caspian-MTA-ROLE-PLAY/account.html
