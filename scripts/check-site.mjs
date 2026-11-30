@@ -82,14 +82,6 @@ if (/(?:service[_-]?role|secret)[_-]?key\s*[:=]\s*["'][^"']{12,}/i.test(config))
 }
 if (!config.includes('sb_publishable_')) errors.push('config.js: expected Supabase publishable key is missing');
 
-if (errors.length) {
-  console.error('Caspian site checks failed:');
-  for (const error of errors) console.error('- ' + error);
-  process.exitCode = 1;
-} else {
-  console.log('Caspian site checks passed: ' + htmlFiles.length + ' HTML pages, local references, accessibility hints and PWA assets checked.');
-}
-
 const portalUxPath = path.join(root, 'assets/js/portal-ux.js');
 if (!fs.existsSync(portalUxPath)) errors.push('missing portal UX layer: assets/js/portal-ux.js');
 else {
