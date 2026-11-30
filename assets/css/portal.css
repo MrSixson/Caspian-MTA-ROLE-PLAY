@@ -96,3 +96,13 @@ th{color:var(--gold)}
 .updates-empty strong{display:block;color:var(--text);margin-bottom:8px}
 .updates-empty p{margin:0 0 18px;line-height:2;color:var(--muted)}
 @media(max-width:700px){.site-search-dialog{padding:18px}.network-status{font-size:11px}.site-search-dialog .btn{width:100%;justify-content:center}}
+
+/* Portal form feedback and interaction states */
+.field-counter,.field-hint{display:block;margin-top:5px;color:var(--muted);font-size:10px;text-align:left;direction:ltr}
+.field-counter.is-near-limit{color:#e7bd69}.field-counter.is-at-limit{color:#ef9292}
+.field-error{display:block;margin-top:5px;color:#ffaaaa;font-size:11px;line-height:1.7}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:#e27c7c;box-shadow:0 0 0 2px rgba(226,124,124,.1)}
+.btn:disabled{opacity:.62;cursor:wait;filter:saturate(.55)}
+.button-spinner{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-left-color:transparent;border-radius:50%;animation:caspian-spin .7s linear infinite}
+@keyframes caspian-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.button-spinner{animation:none;border-left-color:currentColor}}
