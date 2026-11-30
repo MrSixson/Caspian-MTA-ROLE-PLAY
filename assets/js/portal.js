@@ -81,12 +81,27 @@ $('create-ticket')?.addEventListener('click',async()=>{
   if(error){say('ticket-status','ثبت تیکت ناموفق بود: '+error.message,'error');return;}
   $('subject').value='';$('message').value='';say('ticket-status','تیکت با موفقیت ثبت شد.','success');await updateTicketView();
 });
+
+let publicStaffRecords = [];
+function renderPublicStaff(){
+  const root=$('staff-list');if(!root)return;
+  const q=($('staff-search')?.value||'').trim().toLocaleLowerCase('fa');
+  const role=$('staff-role-filter')?.value||'all';
+  const rows=publicStaffRecords.filter(p=>(role==='all'||p.role_label===role)&&[p.display_name,p.role_label,p.department,p.bio].some(v=>String(v||'').toLocaleLowerCase('fa').includes(q)));
+  root.innerHTML=rows.length?rows.map(p=>'<article class="info-card">'+(p.avatar_url?'<img loading="lazy" decoding="async" src="'+esc(p.avatar_url)+'" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:50%">':'')+'<span class="tag">'+esc(p.department||'CASPIAN TEAM')+'</span><h3>'+esc(p.display_name)+'</h3><span class="role-pill">'+esc(p.role_label)+'</span><p>'+esc(p.bio||'عضو تیم کاسپین')+'</p></article>').join(''):'<div class="empty">'+(publicStaffRecords.length?'عضوی با این فیلتر پیدا نشد.':'هنوز اعضایی برای نمایش ثبت نشده‌اند.')+'</div>';
+}
+$('staff-search')?.addEventListener('input',renderPublicStaff);
+$('staff-role-filter')?.addEventListener('change',renderPublicStaff);
+
 async function loadStaff(){
   const root=$('staff-list');if(!root)return;
   if(!supabase){root.innerHTML='<div class="empty">برای نمایش فهرست زنده، فایل تنظیمات اتصال دیتابیس تکمیل نشده است.</div>';return;}
   const {data,error}=await supabase.from('staff_profiles').select('display_name,role_label,department,bio,avatar_url,sort_order').eq('is_public',true).order('sort_order');
   if(error){root.innerHTML='<div class="empty">دریافت فهرست ممکن نشد: '+esc(error.message)+'</div>';return;}
-  root.innerHTML=data.length?data.map(p=>'<article class="info-card">'+(p.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:50%">':'')+'<span class="tag">'+esc(p.department||'CASPIAN TEAM')+'</span><h3>'+esc(p.display_name)+'</h3><span class="role-pill">'+esc(p.role_label)+'</span><p>'+esc(p.bio||'عضو تیم کاسپین')+'</p></article>').join(''):'<div class="empty">هنوز اعضایی برای نمایش ثبت نشده‌اند.</div>';
+  publicStaffRecords=data||[];
+  const roleSelect=$('staff-role-filter');
+  if(roleSelect){const roles=[...new Set(publicStaffRecords.map(p=>p.role_label).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa'));roleSelect.innerHTML='<option value="all">همه رتبه‌ها</option>'+roles.map(role=>'<option value="'+esc(role)+'">'+esc(role)+'</option>').join('');}
+  renderPublicStaff();
 }
 async function initAdmin(){
   if(!$('admin-sign-in'))return;
@@ -118,7 +133,7 @@ function renderAdminTickets(){
     if(!confirm('وضعیت این تیکت به‌روزرسانی شود؟')){s.value=previous||'open';return;}
     s.disabled=true;
     const {error}=await supabase.from('tickets').update({status:s.value}).eq('id',s.dataset.ticket);
-    if(error){say('admin-status','ذخیره وضعیت ناموفق بود. دوباره تلاش کن.','error');s.value=previous||'open';}
+    if(error){s.disabled=false;say('admin-status','ذخیره وضعیت ناموفق بود. دوباره تلاش کن.','error');s.value=previous||'open';}
     else{const record=adminTicketRecords.find(t=>t.id===s.dataset.ticket);if(record)record.status=s.value;say('admin-status','وضعیت تیکت به‌روزرسانی شد.','success');renderAdminTickets();}
   }));
 }
