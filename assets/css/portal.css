@@ -58,3 +58,9 @@ th{color:var(--gold)}
 .guide-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .guide-actions .secondary{background:transparent;border:1px solid var(--line);color:var(--text)}
 @media(max-width:700px){.guide-actions>*{flex:1;text-align:center}}
+
+/* Accessibility and rendering safeguards */
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
