@@ -23,6 +23,11 @@ for (const file of htmlFiles) {
   }
   if (!/name=["']referrer["']/i.test(html)) errors.push(file + ': referrer policy meta tag is missing');
 
+  for (const navMatch of html.matchAll(/<nav\b[^>]*>([\s\S]*?)<\/nav>/gi)) {
+    const destinations = [...navMatch[1].matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)].map((match) => match[1]);
+    if (destinations.length !== new Set(destinations).size) errors.push(file + ': duplicate destination in navigation');
+  }
+
   for (const match of html.matchAll(/(?:href|src)=["']([^"'#]+)(?:#[^"']*)?["']/gi)) {
     const target = match[1].trim();
     if (!target || /^(https?:|mailto:|tel:|data:|javascript:|ts3server:|\/\/)/i.test(target)) continue;
