@@ -20,6 +20,7 @@ jobs:
         run: node scripts/check-site.mjs
       - name: Check JavaScript syntax
         run: |
+          node --check sw.js
           for file in assets/js/*.js; do
             node --check "$file"
           done
