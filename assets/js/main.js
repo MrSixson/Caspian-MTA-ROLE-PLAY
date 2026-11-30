@@ -20,7 +20,10 @@ if (year) year.textContent = new Date().getFullYear();
 
 // Reveal sections as they enter the viewport.
 const revealTargets = document.querySelectorAll('.reveal, .reveal-group');
-if ('IntersectionObserver' in window) {
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduceMotion) {
+  revealTargets.forEach((element) => element.classList.add('is-visible'));
+} else if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
