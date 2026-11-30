@@ -8,7 +8,7 @@ Official Persian RTL website and community portal for Caspian RolePlay.
 - `contact.html` — verified community contact hub
 - `faq.html` — searchable Persian help center
 - `404.html` — branded not-found page
-- `account.html` — cinematic Supabase account registration, login and password recovery\n- `tickets.html` — player ticket submission and account access
+- `account.html` — cinematic Supabase account registration, login and password recovery\n- `account.html` — player ticket submission and account access
 - `staff.html` — public staff and server-rank directory
 - `support.html` — official donation page (Donito only: https://donito.me/dj_caspian)
 - `admin.html` — restricted admin console for ticket status and staff profiles
@@ -29,7 +29,7 @@ Do not connect this site to the existing DJ Caspian Supabase project. The Caspia
 1. The dedicated Supabase project `Caspian MTA` is created in `eu-central-1` (Frankfurt).
 2. The initial schema and hardening migration are applied to that project; all five public tables have RLS enabled.
 3. `assets/js/config.js` contains only the project URL and publishable key. Never place a service-role/secret key in browser code.
-4. Create the first owner account from `tickets.html`, then copy its Auth user UUID from Supabase Authentication > Users.
+4. Create the first owner account from `account.html`, then copy its Auth user UUID from Supabase Authentication > Users.
 5. Follow `backend/README.md` to assign the initial `owner` role using the Python helper from a private machine.
 6. Sign in at `admin.html` and add the approved staff list. The public support page uses a fixed Donito destination.
 7. Test a normal player account and a staff account before public launch.
@@ -59,7 +59,7 @@ In repository Settings > Pages, select **Deploy from a branch**, choose `main` a
 - Network connectivity feedback and resilient clipboard/share fallbacks.
 - Native mobile navigation close behavior for Escape and outside clicks.
 - Public PWA manifest and versioned offline cache for public information pages.
-- Authenticated `admin.html` and `tickets.html` are deliberately excluded from service-worker caching and crawler indexing.
+- Authenticated `admin.html` and `account.html` are deliberately excluded from service-worker caching and crawler indexing.
 - Branded offline fallback, service-status transparency page, and official updates empty state.
 - Referrer policy, external-link safety normalization, image-alt checks, PWA manifest validation, and service-worker syntax checks.
 - The service status page does not claim live server health or player counts until a trusted status endpoint is configured.
@@ -87,7 +87,7 @@ In repository Settings > Pages, select **Deploy from a branch**, choose `main` a
 
 
 ## Account and Supabase storage setup (30 Nov 2026)
-- The dedicated Caspian Supabase project has five portal tables with RLS enabled and explicit ownership/staff policies.
+- The dedicated Caspian Supabase project has five portal tables with RLS enabled and explicit ownership/staff policies. The security advisor returned no security findings after storage setup.
 - Added the public `brand-assets` and `staff-avatars` storage buckets, each with a 5 MB limit and image MIME allowlists.
 - Storage object reads are public; uploads, replacements and deletes are limited by Storage RLS to authenticated owner/founder/supervisor/admin roles.
 - The official logo file itself still must be uploaded to `brand-assets/caspian-official-logo.png`; the bucket is ready, but no image was fabricated or substituted.
