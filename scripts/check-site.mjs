@@ -8,21 +8,33 @@ const errors = [];
 for (const file of htmlFiles) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
   const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map((match) => match[1]);
-  const idSet = new Set(ids);
-  if (ids.length !== idSet.size) errors.push(`${file}: duplicate HTML id found`);
+  if (ids.length !== new Set(ids).size) errors.push(file + ': duplicate HTML id found');
   for (const match of html.matchAll(/href=["']#([^"']+)["']/gi)) {
-    if (!idSet.has(match[1])) errors.push(`${file}: missing in-page anchor target: #${match[1]}`);
+    if (!ids.includes(match[1])) errors.push(file + ': missing in-page anchor target: #' + match[1]);
   }
+  for (const match of html.matchAll(/<img\b([^>]*)>/gi)) {
+    if (!/\balt=["'][^"']*["']/i.test(match[1])) errors.push(file + ': image is missing alt text');
+  }
+  for (const match of html.matchAll(/<a\b([^>]*)>/gi)) {
+    const attrs = match[1];
+    if (/\btarget=["']_blank["']/i.test(attrs) && !/\brel=["'][^"']*noopener/i.test(attrs)) {
+      errors.push(file + ': target=_blank link is missing rel=noopener');
+    }
+  }
+  if (!/name=["']referrer["']/i.test(html)) errors.push(file + ': referrer policy meta tag is missing');
+
   for (const match of html.matchAll(/(?:href|src)=["']([^"'#]+)(?:#[^"']*)?["']/gi)) {
     const target = match[1].trim();
     if (!target || /^(https?:|mailto:|tel:|data:|javascript:|ts3server:|\/\/)/i.test(target)) continue;
-    const clean = decodeURIComponent(target.split('?')[0]);
+    let clean;
+    try { clean = decodeURIComponent(target.split('?')[0]); }
+    catch { errors.push(file + ': invalid encoded local reference: ' + target); continue; }
     const resolved = path.resolve(root, path.dirname(file), clean);
     if (!resolved.startsWith(root + path.sep) && resolved !== root) {
-      errors.push(`${file}: path escapes repository: ${target}`);
+      errors.push(file + ': path escapes repository: ' + target);
       continue;
     }
-    if (!fs.existsSync(resolved)) errors.push(`${file}: missing local reference: ${target}`);
+    if (!fs.existsSync(resolved)) errors.push(file + ': missing local reference: ' + target);
   }
 }
 
@@ -32,14 +44,41 @@ if (/href=["']https?:\/\/(?!donito\.me\/dj_caspian)[^"']+["'][^>]*(?:پرداخ�
   errors.push('support.html: unexpected external payment destination found');
 }
 
+for (const requiredPage of ['status.html', 'updates.html', 'offline.html']) {
+  if (!fs.existsSync(path.join(root, requiredPage))) errors.push('missing required page: ' + requiredPage);
+}
+
+try {
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
+  if (!manifest.name || !manifest.start_url || !manifest.scope || !Array.isArray(manifest.icons) || !manifest.icons.length) {
+    errors.push('manifest.webmanifest: required PWA fields are missing');
+  }
+} catch {
+  errors.push('manifest.webmanifest: invalid or missing JSON');
+}
+
+const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+if (!serviceWorker.includes('Never cache authenticated or personal portal pages') ||
+    !/\/(?:admin|tickets)\.html$/.test('/admin.html') ||
+    /['"]\.\/(?:admin|tickets)\.html['"]/.test(serviceWorker)) {
+  errors.push('sw.js: authenticated portal pages are not safely excluded from cache');
+}
+
+const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
+if (!robots.includes('Disallow: /admin.html') || !robots.includes('Disallow: /tickets.html')) {
+  errors.push('robots.txt: private portal entry points should be excluded from crawlers');
+}
+
 const config = fs.readFileSync(path.join(root, 'assets/js/config.js'), 'utf8');
-if (/(?:service[_-]?role|secret)[_-]?key\s*[:=]\s*["'][^"']{12,}/i.test(config)) errors.push('config.js: possible secret/service-role key found');
+if (/(?:service[_-]?role|secret)[_-]?key\s*[:=]\s*["'][^"']{12,}/i.test(config)) {
+  errors.push('config.js: possible secret/service-role key found');
+}
 if (!config.includes('sb_publishable_')) errors.push('config.js: expected Supabase publishable key is missing');
 
 if (errors.length) {
   console.error('Caspian site checks failed:');
-  for (const error of errors) console.error(`- ${error}`);
+  for (const error of errors) console.error('- ' + error);
   process.exitCode = 1;
 } else {
-  console.log(`Caspian site checks passed: ${htmlFiles.length} HTML pages and local references checked.`);
+  console.log('Caspian site checks passed: ' + htmlFiles.length + ' HTML pages, local references, accessibility hints and PWA assets checked.');
 }
