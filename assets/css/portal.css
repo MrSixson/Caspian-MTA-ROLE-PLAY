@@ -27,3 +27,24 @@ th{color:var(--gold)}
 .portal-footer{border-color:var(--line)}
 .field input,.field textarea,.field select{background:#070D17;color:var(--text)}
 @media(max-width:700px){.portal-nav{gap:12px}.portal-nav a{min-height:36px;display:inline-flex;align-items:center}}
+
+/* FAQ and utility pages */
+.faq-search{position:relative;margin:28px 0 18px;max-width:760px}
+.faq-search input{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;outline:none}
+.faq-count{display:block;color:var(--muted);font-size:11px;margin-top:8px}
+.faq-list{display:grid;gap:12px;max-width:900px}
+.faq-item{padding:0 20px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,rgba(16,27,43,.9),rgba(8,14,24,.92))}
+.faq-item[hidden]{display:none}
+.faq-item summary{cursor:pointer;list-style:none;padding:18px 30px 18px 0;font-weight:700;font-size:14px;position:relative}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:before{content:'+';position:absolute;right:0;top:15px;color:var(--gold);font-size:21px;font-weight:400}
+.faq-item[open] summary:before{content:'−'}
+.faq-item p{color:var(--muted);font-size:13px;line-height:2;margin:0 0 15px}
+.faq-item a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.faq-empty{padding:18px;color:var(--muted);border:1px dashed var(--line);border-radius:8px}
+.faq-contact{max-width:900px;margin-top:30px}
+.not-found{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.not-found-code{font-size:clamp(90px,22vw,190px);font-weight:900;line-height:1;color:var(--gold);letter-spacing:-.08em;text-shadow:0 20px 70px rgba(244,201,107,.13)}
+.not-found-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.not-found-actions .secondary{background:transparent;border:1px solid var(--line);color:var(--text)}
+@media(max-width:700px){.faq-item{padding-inline:15px}.faq-item summary{font-size:13px}.not-found{align-items:stretch}.not-found-actions>*{flex:1;text-align:center}}
