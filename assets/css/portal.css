@@ -48,3 +48,13 @@ th{color:var(--gold)}
 .not-found-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .not-found-actions .secondary{background:transparent;border:1px solid var(--line);color:var(--text)}
 @media(max-width:700px){.faq-item{padding-inline:15px}.faq-item summary{font-size:13px}.not-found{align-items:stretch}.not-found-actions>*{flex:1;text-align:center}}
+
+.guide-steps{margin-top:30px}
+.guide-steps .info-card h2{font-size:18px;margin:12px 0}
+.guide-steps .info-card p{font-size:12px;line-height:2;color:var(--muted)}
+.guide-steps a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.guide-list{padding-right:22px;color:var(--muted);font-size:13px;line-height:2.4}
+.guide-list li::marker{color:var(--gold)}
+.guide-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.guide-actions .secondary{background:transparent;border:1px solid var(--line);color:var(--text)}
+@media(max-width:700px){.guide-actions>*{flex:1;text-align:center}}
