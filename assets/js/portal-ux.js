@@ -192,7 +192,7 @@
   }
 
   function statusesObserver(observer) {
-    ['auth-status','ticket-status','reply-status','admin-status','admin-reply-status','staff-status']
+    ['auth-status','ticket-status','reply-status','admin-status','admin-reply-status','staff-status','brand-logo-status']
       .map($).filter(Boolean).forEach((node) => observer.observe(node, {childList:true,subtree:true,characterData:true}));
   }
 
