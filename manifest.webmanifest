@@ -1,0 +1,21 @@
+{
+  "id": "./index.html",
+  "name": "Caspian RolePlay",
+  "short_name": "Caspian",
+  "description": "وب‌سایت و مرکز جامعه Caspian RolePlay",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070B12",
+  "theme_color": "#070B12",
+  "icons": [
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
