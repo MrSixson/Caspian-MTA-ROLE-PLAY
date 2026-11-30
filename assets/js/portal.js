@@ -121,7 +121,7 @@ $('add-staff')?.addEventListener('click',async()=>{
 });
 $('save-donation')?.addEventListener('click',async()=>{
   const url=$('donation-url').value.trim();
-  if(!/^https:\/\//i.test(url)){say('settings-status','لینک باید با https:// شروع شود.','error');return;}
+  if(url!=='https://donito.me/dj_caspian'){say('settings-status','برای امنیت پرداخت، فقط لینک رسمی Donito مجاز است.','error');return;}
   const {error}=await supabase.from('site_settings').upsert({key:'donation_url',value:url,updated_at:new Date().toISOString()});
   say('settings-status',error?'ذخیره نشد: '+error.message:'لینک حمایت ذخیره شد.',''+(error?'error':'success'));
 });
