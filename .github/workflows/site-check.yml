@@ -1,0 +1,25 @@
+name: Caspian site checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, feat/caspian-premium-refresh]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check local page references and public config
+        run: node scripts/check-site.mjs
+      - name: Check JavaScript syntax
+        run: |
+          for file in assets/js/*.js; do
+            node --check "$file"
+          done
