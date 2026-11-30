@@ -1,4 +1,4 @@
-const CACHE_NAME = 'caspian-public-v1';
+const CACHE_NAME = 'caspian-public-v2';
 const CORE_ASSETS = [
   './index.html',
   './guide.html',
