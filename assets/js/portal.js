@@ -162,12 +162,23 @@ async function loadAdminStaff(){
 }
 $('add-staff')?.addEventListener('click',async()=>{
   if(!supabase){say('staff-status','اتصال دیتابیس تنظیم نشده است.','error');return;}
-  const display_name=$('staff-name').value.trim(),role_label=$('staff-role').value,department=$('staff-department').value.trim(),avatar_url=$('staff-avatar').value.trim(),bio=$('staff-bio').value.trim(),sort_order=Number($('staff-order').value||10);
+  const display_name=$('staff-name').value.trim(),role_label=$('staff-role').value,department=$('staff-department').value.trim(),bio=$('staff-bio').value.trim(),sort_order=Number($('staff-order').value||10);
+  let avatar_url=$('staff-avatar').value.trim();
+  const avatarFile=$('staff-avatar-file')?.files?.[0];
   if(display_name.length<2){say('staff-status','نام نمایشی را وارد کن.','error');return;}
   if(avatar_url && !/^https:\/\//i.test(avatar_url)){say('staff-status','لینک تصویر باید با https:// شروع شود.','error');return;}
+  if(avatarFile){
+    const allowedTypes=['image/png','image/jpeg','image/webp','image/avif'];
+    if(!allowedTypes.includes(avatarFile.type)||avatarFile.size>5*1024*1024){say('staff-status','فرمت تصویر معتبر نیست یا حجم آن بیشتر از ۵ مگابایت است.','error');return;}
+    const ext=({ 'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/avif':'avif' })[avatarFile.type];
+    const objectPath='staff/'+crypto.randomUUID()+'.'+ext;
+    const {data:uploaded,error:uploadError}=await supabase.storage.from('staff-avatars').upload(objectPath,avatarFile,{cacheControl:'3600',upsert:false,contentType:avatarFile.type});
+    if(uploadError){say('staff-status','بارگذاری تصویر ناموفق بود. دسترسی ذخیره‌سازی را بررسی کن.','error');return;}
+    avatar_url=supabase.storage.from('staff-avatars').getPublicUrl(uploaded.path).data.publicUrl;
+  }
   const {error}=await supabase.from('staff_profiles').insert({display_name,role_label,department,avatar_url:avatar_url||null,bio,sort_order,is_public:true});
   say('staff-status',error?'ثبت عضو ناموفق بود: '+error.message:'عضو تیم با موفقیت ثبت شد.',error?'error':'success');
-  if(!error){$('staff-name').value='';$('staff-department').value='';$('staff-avatar').value='';$('staff-bio').value='';await loadAdminStaff();}
+  if(!error){$('staff-name').value='';$('staff-department').value='';$('staff-avatar').value='';if($('staff-avatar-file'))$('staff-avatar-file').value='';$('staff-bio').value='';await loadAdminStaff();}
 });
 function initDonation(){
   const btn=$('donate-button'),status=$('donation-status');if(!btn)return;
