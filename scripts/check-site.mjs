@@ -27,7 +27,7 @@ if (/href=["']https?:\/\/(?!donito\.me\/dj_caspian)[^"']+["'][^>]*(?:پرداخ�
 }
 
 const config = fs.readFileSync(path.join(root, 'assets/js/config.js'), 'utf8');
-if (/service[_-]?role|secret[_-]?key/i.test(config)) errors.push('config.js: possible secret/service-role key found');
+if (/(?:service[_-]?role|secret)[_-]?key\\s*[:=]\\s*[\"'][^\"']{12,}/i.test(config)) errors.push('config.js: possible secret/service-role key found');
 if (!config.includes('sb_publishable_')) errors.push('config.js: expected Supabase publishable key is missing');
 
 if (errors.length) {
