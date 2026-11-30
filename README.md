@@ -64,3 +64,11 @@ In repository Settings > Pages, select **Deploy from a branch**, choose `main` a
 - Referrer policy, external-link safety normalization, image-alt checks, PWA manifest validation, and service-worker syntax checks.
 - The service status page does not claim live server health or player counts until a trusted status endpoint is configured.
 - The updates page does not invent announcements; it remains empty until approved content is published.
+
+
+## Portal usability batch (30 Nov 2026)
+- Added `assets/js/portal-ux.js` for character counters, inline validation, email normalization, Caps Lock hints, Enter-to-submit, focus guidance, busy states and sign-out confirmation.
+- Added accessible live status announcements and reduced-motion-aware loading feedback.
+- Added client-side HTTPS validation for staff avatar URLs and clearer input-length feedback.
+- Removed duplicate status and updates navigation entries from the support and admin headers.
+- These are browser-side usability safeguards only; Supabase Row Level Security remains the actual authorization boundary.
