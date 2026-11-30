@@ -147,7 +147,7 @@
         button.id === 'create-ticket' ? ['subject','message'] :
         button.id === 'send-ticket-reply' ? ['ticket-reply'] :
         button.id === 'send-admin-reply' ? ['admin-ticket-reply'] :
-        button.id === 'add-staff' ? ['staff-name','staff-department','staff-avatar','staff-bio','staff-order'] : [];
+        button.id === 'add-staff' ? ['staff-name','staff-department','staff-avatar','staff-avatar-file','staff-bio','staff-order'] : [];
       let valid = true;
       fields.forEach((id) => {
         const field = $(id);
@@ -155,6 +155,8 @@
         if (field.type === 'email') normalizeEmail(field);
         if (field.id === 'staff-avatar' && field.value.trim() && !/^https:\/\//i.test(field.value.trim())) {
           field.setCustomValidity('لینک تصویر باید با HTTPS شروع شود.');
+        } else if (field.id === 'staff-avatar-file' && field.files?.[0] && (!['image/png','image/jpeg','image/webp','image/avif'].includes(field.files[0].type) || field.files[0].size > 5*1024*1024)) {
+          field.setCustomValidity('تصویر باید PNG، JPG، WEBP یا AVIF و حداکثر ۵ مگابایت باشد.');
         } else field.setCustomValidity('');
         if (!validateField(field)) valid = false;
       });
