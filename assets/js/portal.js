@@ -214,7 +214,7 @@ function addRefreshButton(containerId,label,action){
     button.disabled=true; button.textContent='در حال بروزرسانی…';
     try{await action();}finally{button.disabled=false;button.textContent=label;}
   });
-  root.insertAdjacentElement('afterbegin',button);
+  if(containerId==='staff-list') root.insertAdjacentElement('beforebegin',button); else root.insertAdjacentElement('afterbegin',button);
 }
 function addThreadCloseButton(panelId){
   const panel=$(panelId); if(!panel || panel.querySelector('[data-close-thread]'))return;
@@ -250,7 +250,7 @@ document.addEventListener('error',event=>{
 if(supabase){
   supabase.auth.onAuthStateChange((event,session)=>{
     if(event==='SIGNED_IN'||event==='SIGNED_OUT'||event==='TOKEN_REFRESHED'){
-      if($('ticket-panel')) updateTicketView();
+      if($('ticket-panel')) setTimeout(()=>updateTicketView(),0);
     }
   });
 }
